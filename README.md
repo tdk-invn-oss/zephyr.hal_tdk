@@ -11,6 +11,8 @@ This repository contains 6-Axis MEMS Motion Sensors drivers for:
 * ICM-45686-S
 * ICM-45686
 * ICM-45688-P
+* ICM-50607
+* ICM-50672
 * ICM-56622
 * ICM-56686
 

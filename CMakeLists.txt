@@ -97,6 +97,24 @@ if(CONFIG_TDK_HAL)
     zephyr_library_sources_ifdef(CONFIG_USE_EMD_ICM56686 icm566xx/imu/inv_imu_driver_advanced.c)
   endif()
 
+  if(CONFIG_USE_EMD_ICM50607 OR CONFIG_USE_EMD_ICM50608 OR CONFIG_USE_EMD_ICM50672 OR CONFIG_USE_EMD_ICM51607 OR CONFIG_USE_EMD_ICM51672)
+
+    zephyr_include_directories(
+      common
+      icm506xx
+      icm506xx/icm506xx_h
+    )
+
+    zephyr_library_sources(
+      icm506xx/imu/inv_imu_driver.c
+      icm506xx/imu/inv_imu_driver_advanced.c
+      icm506xx/imu/inv_imu_transport.c
+    )
+    zephyr_library_sources_ifdef(CONFIG_TDK_APEX icm506xx/imu/inv_imu_edmp.c)
+    zephyr_library_sources_ifdef(CONFIG_TDK_APEX icm506xx/imu/inv_imu_edmp_tap.c)
+    zephyr_library_sources_ifdef(CONFIG_USE_EMD_ICM50608 icm506xx/imu/inv_imu_edmp_wearable.c)
+  endif()
+
   if(CONFIG_USE_EMD_ICTX53XX)
     zephyr_include_directories(
       common
